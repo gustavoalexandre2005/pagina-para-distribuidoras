@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BevMax — Distribuidora de Bebidas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    🚚 Frete grátis para pedidos acima de R$150 &nbsp;·&nbsp; Entrega em até 24h
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">Bev<span>Max</span></div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Buscar cerveja, whisky, vinho..." autocomplete="off" />
+        <button id="searchBtn" aria-label="Pesquisar">🔍</button>
+        <div class="suggestions" id="suggestions"></div>
+      </div>
+      <nav>
+        <a href="#sec-cervejas">Cervejas</a>
+        <a href="#sec-destilados">Destilados</a>
+        <a href="#sec-vinhos">Vinhos</a>
+        <a href="#sec-outros">Outros</a>
+      </nav>
+      <button class="cart-btn" id="cartToggleBtn" aria-label="Abrir carrinho">
+        🛒 Carrinho
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="carousel" aria-label="Banners promocionais">
+    <div class="slides" id="slides">
+      <div class="slide active">
+        <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=1600&q=80')"></div>
+        <div class="slide-content">
+          <span class="slide-tag">🍺 Novidade</span>
+          <h1 class="slide-title">Cervejas<br><em>Artesanais</em></h1>
+          <p class="slide-sub">As melhores IPAs e Stouts direto para sua casa</p>
+          <a class="slide-cta" href="#sec-cervejas">Explorar</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=1600&q=80')"></div>
+        <div class="slide-content">
+          <span class="slide-tag">🥃 Premium</span>
+          <h1 class="slide-title">Whiskies<br><em>Raros</em></h1>
+          <p class="slide-sub">Seleção exclusiva de single malts escoceses e irlandeses</p>
+          <a class="slide-cta" href="#sec-destilados">Ver coleção</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1600&q=80')"></div>
+        <div class="slide-content">
+          <span class="slide-tag">🍷 Especial</span>
+          <h1 class="slide-title">Vinhos<br><em>Selecionados</em></h1>
+          <p class="slide-sub">Do vinhedo ao seu copo — rótulos nacionais e importados</p>
+          <a class="slide-cta" href="#sec-vinhos">Descobrir</a>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1532634896-8604b7e62695?w=1600&q=80')"></div>
+        <div class="slide-content">
+          <span class="slide-tag">🎉 Promoção</span>
+          <h1 class="slide-title">Kits<br><em>Especiais</em></h1>
+          <p class="slide-sub">Monte seu kit perfeito para qualquer ocasião</p>
+          <a class="slide-cta" href="#sec-cervejas">Ver kits</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-arrow prev" id="prevBtn" aria-label="Slide anterior">&#8249;</button>
+    <button class="carousel-arrow next" id="nextBtn" aria-label="Próximo slide">&#8250;</button>
+    <div class="carousel-dots" id="dots"></div>
+    <div class="progress-bar" id="progressBar"></div>
+  </section>
+
+  <main>
+    <div class="categories" id="categoryFilters">
+      <button class="cat-pill active" data-cat="todos">🌟 Todos</button>
+      <button class="cat-pill" data-cat="cerveja">🍺 Cervejas</button>
+      <button class="cat-pill" data-cat="whisky">🥃 Whiskies</button>
+      <button class="cat-pill" data-cat="vinho">🍷 Vinhos</button>
+      <button class="cat-pill" data-cat="vodka">🍸 Vodkas</button>
+      <button class="cat-pill" data-cat="gin">🌿 Gins</button>
+      <button class="cat-pill" data-cat="energetico">⚡ Energéticos</button>
+      <button class="cat-pill" data-cat="nao-alcoolico">🥤 Não alcoólicos</button>
+    </div>
+
+    <section id="sec-cervejas">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Em <span>Destaque</span></h2>
+          <p class="section-sub" id="productSubtitle">Mostrando todos os produtos</p>
+        </div>
+        <a href="#" class="view-all">Ver todos →</a>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <div class="featured-banner">
+      <img class="banner-bg" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Whisky Johnnie Walker" />
+      <div class="banner-content">
+        <p class="banner-label">⚡ Oferta relâmpago · 48h</p>
+        <h2 class="banner-title">Whisky<br><em>Johnnie Walker</em><br>Black Label</h2>
+        <p class="banner-desc">750ml · Importado · De R$189 por apenas R$139</p>
+        <button class="banner-cta" id="bannerAddBtn" data-name="Johnnie Walker Black" data-price="139" data-icon="🥃" data-cat="whisky">Aproveitar oferta</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num">+500</div><div class="stat-label">Rótulos disponíveis</div></div>
+      <div class="stat"><div class="stat-num">24h</div><div class="stat-label">Tempo de entrega</div></div>
+      <div class="stat"><div class="stat-num">12K+</div><div class="stat-label">Clientes satisfeitos</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Avaliações positivas</div></div>
+    </div>
+
+    <section id="sec-destilados">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Destilados <span>Premium</span></h2>
+          <p class="section-sub">Whiskies, gins, vodkas e mais</p>
+        </div>
+        <a href="#" class="view-all">Ver todos →</a>
+      </div>
+      <div class="product-grid" id="destGrid"></div>
+    </section>
+
+    <section id="sec-vinhos">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Vinhos <span>Selecionados</span></h2>
+          <p class="section-sub">Tintos, brancos e rosés</p>
+        </div>
+        <a href="#" class="view-all">Ver todos →</a>
+      </div>
+      <div class="product-grid" id="wineGrid"></div>
+    </section>
+
+    <section id="sec-outros">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Não <span>Alcoólicos</span></h2>
+          <p class="section-sub">Energéticos, sucos e águas premium</p>
+        </div>
+        <a href="#" class="view-all">Ver todos →</a>
+      </div>
+      <div class="product-grid" id="naGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-about">
+        <div class="footer-logo">Bev<span>Max</span></div>
+        <p class="footer-desc">A melhor distribuidora de bebidas do Brasil. Trabalhamos com os melhores rótulos nacionais e importados, entregando qualidade e sabor diretamente para você.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Categorias</h4>
+        <a href="#">Cervejas Artesanais</a>
+        <a href="#">Whiskies</a>
+        <a href="#">Vinhos</a>
+        <a href="#">Gins</a>
+        <a href="#">Vodkas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <a href="#">Como comprar</a>
+        <a href="#">Entrega e frete</a>
+        <a href="#">Devoluções</a>
+        <a href="#">Fale conosco</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="#">📞 (11) 99999-0000</a>
+        <a href="#">📧 contato@bevmax.com.br</a>
+        <a href="#">📍 São Paulo, SP</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 BevMax. Todos os direitos reservados.</span>
+      <span>🔞 Venda e consumo proibidos para menores de 18 anos.</span>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar" aria-label="Carrinho de compras">
+    <div class="cart-head">
+      <h2>🛒 Meu Carrinho</h2>
+      <button class="close-cart" id="closeCartBtn" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="empty-icon">🛒</div>
+        <p>Seu carrinho está vazio</p>
+      </div>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-val" id="cartTotal">R$ 0,00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Finalizar pedido →</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <span class="toast-icon">✅</span>
+    <span id="toastMsg">Produto adicionado!</span>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="checkoutModal">
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+      <div class="modal-icon">🎉</div>
+      <h3 class="modal-title">Pedido Confirmado!</h3>
+      <p class="modal-desc">Obrigado pela sua compra. Em breve nossa equipe entrará em contato para confirmar a entrega.</p>
+      <button class="modal-btn" id="modalOkBtn">Continuar comprando</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
